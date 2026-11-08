@@ -44,6 +44,11 @@ cargo build --releasear
 cd ..
 
 ####################################################
+# Make needed Directories
+####################################################
+sudo mkdir -p /usr/share/backgrounds
+sudo touch /etc/plasmalogin.conf
+####################################################
 # Link Config Files
 ####################################################
 config-files.sh
