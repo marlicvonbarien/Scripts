@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+#############################################################################################
+#
+# Takes a a list of .cbz files and extracts contents and recombines them into a larger 
+# volume. Expects that the files that are in the working directory are all normalized 
+# names so that it can sort them into the correct order, I.E: Ch 1, Ch 2, Ch 3 ... 
+# this will sort them numerically as well as the internal structure of the files inside.
+#
+# Author: Marlic
+# License: MIT
+#
+#############################################################################################
+
+# Get the output file name and volume to maintain the series order.
+echo "What is the name of the series?"
+read file_name
+
+echo "What Volume is this?"
+read volume
+
+main() {
+	# Make my temp directories
+	mkdir temp_files
+	mkdir extracted
+
+	count=1
+
+	# Get the list of files and find out how many are there so
+	# that it can dynamically add padding to the numeral.
+	readarray -t cbz_files < <(printf '%s\n' *.cbz | sort -V)
+	total_chapters="${#cbz_files[@]}"
+	chapter_width="${#total_chapters}"
+
+	[ "$chapter_width" -lt 2 ] && chapter_width=2	#Set default padding for numerals to 2.
+
+	# Loop through the parent directory to find all the cbz files.
+	for i in "${cbz_files[@]}"; do
+	
+		# Adjust the padding so that you don't get mixed sort order ( 01, 02, .. 10)
+		# rather than mixed (1, 10, 2 .. )
+		padCount=$(printf "%0${chapter_width}d" "$count")	
+
+		unzip "$i" -d "temp_files"	# Extract the files to tmp directory
+
+		# Do the same process with the internal files inside the .cbz
+		# and start looping through them renaming them to properly sort
+		# them. 
+		readarray -t img_files < <(printf '%s\n' temp_files/* | sort -V)
+		total_pages="${#img_files[@]}"
+		page_width=${#total_pages}
+
+		[ "$page_width" -lt 2 ] && page_width=2
+
+		for img_path in "${img_files[@]}"; do
+
+			# Strip away the base name as well as the extensions. This way we 
+			# have clean names and numbers to work with.
+			filename=$(basename "$img_path")
+			numbers="${filename%.*}"
+			extension="${filename##*.}"
+
+	
+
+			if [ -n "$numbers" ]; then
+			
+				clean_num=$(echo "$numbers" | tr -dc '0-9')	# Pipe the file name into tr to remove everything that isn't a number.
+
+				padNum=$(printf "%0${page_width}d" "$clean_num")
+				newName="${padCount}_${padNum}.${extension}"
+				mv "$img_path" "extracted/$newName"		# Move and rename the files to ensure the correct page order.
+			else
+				mv "$img_path" "extracted/${padCount}_$filename"
+			fi
+		done
+
+		((count++))
+
+	done
+}
+
+cleanup() {
+	# Start clean up remove all tmp directories and move the final compiled file up into the parent directory.
+	cd extracted || exit
+	printf '%s\n' * | sort -V | zip -r "../${file_name}_${volume}.cbz" -@
+	cd ..
+	rm -rf temp_files
+	rm -rf extracted
+	mv "${file_name}_${volume}.cbz" ".."
+	cd ..
+}
+
+main()
+cleanup()

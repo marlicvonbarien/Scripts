@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+mkdir temp_files
+
+for i in *.cbz; do 
+
+	file_name=$(basename "$i")
+	extension="${file_name##*.}"
+	filename="${file_name%.*}"
+
+	#Pipe filename into tr to remove spaces
+	filename2=$(echo "$filename" | tr -d ' ')
+	filename2=$(echo "$filename2" | tr -d [[:alpha:]])
+
+	cp "$i" "temp_files/$filename2.$extension"
+done
+
+cd temp_files
+ls

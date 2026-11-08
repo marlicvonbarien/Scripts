@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+WAITTIME=10
+cleanup () {
+	printf "\e[2J\e[H\e[?25h"
+	exit 0
+}
+
+trap cleanup INT exit
+
+while true; do 
+	clear
+	echo "=======================System Monitor=========================="
+	echo "Since boot: $(uptime -p)"
+	echo "========================File System============================"
+	df -h / /home /Storage
+	
+	echo "========================Processes=============================="
+
+	ps -eo pid,%cpu,user,comm --sort=-%cpu | head -n 15
+
+	echo "====================RAM Usage=================================="
+	free -m | awk ' NR==2 {printf " Used: %s MB / Total: %s MB (%.2f%%)\n", $3, $2, $3/$2*100 }'
+	printf "\e[?25l"
+	sleep "$WAITTIME"
+done
