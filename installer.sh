@@ -17,10 +17,31 @@ echo "Initial Desktop set up complete"
 
 
 # Install secondary programs
-sudo pacaman -S nvim libreoffice btop mpv yazi alsa-utils pipewire-pulse nvidia-utils nvidia-open nvidia-settings
+sudo pacaman -S nvim libreoffice btop mpv yazi alsa-utils pipewire-pulse nvidia-utils nvidia-open nvidia-settings bluetui comicread python rust go base-devel make zip unzip cargo elephant-bin
 
 # Update sysemtctl
 systemctl --use enable --now pipewire wireplumber pipewire-pulse
+
+# Install compiled programs
+mkdir Compiled
+
+# Install Gophertube
+git clone https://github.com/krishnassh/gophertube
+cd gophertube
+./install.sh
+cd ..
+
+# Install ani-cli
+git clone https://aur.archlinux.org/ani-cli.git
+cd ani-cli
+makepkg -sirc
+cd ..
+
+# Install walker launcher
+git clone https://github.com/abenz1267/walker.git
+cd walker
+cargo build --releasear
+cd ..
 
 ####################################################
 # Link Config Files
