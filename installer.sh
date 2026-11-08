@@ -17,7 +17,7 @@ echo "Initial Desktop set up complete"
 
 
 # Install secondary programs
-sudo pacaman -S nvim libreoffice btop mpv yazi alsa-utils pipewire-pulse nvidia-utils nvidia-open nvidia-settings bluetui comicread python rust go base-devel make zip unzip cargo elephant-bin
+sudo pacaman -S nvim libreoffice btop mpv yazi alsa-utils pipewire-pulse nvidia-utils nvidia-open nvidia-settings bluetui comicread python rust go base-devel make zip unzip cargo elephant-bin nfs-utils syncthing
 
 # Update sysemtctl
 systemctl --use enable --now pipewire wireplumber pipewire-pulse
@@ -40,7 +40,7 @@ cd ..
 # Install walker launcher
 git clone https://github.com/abenz1267/walker.git
 cd walker
-cargo build --releasear
+cargo build --release
 cd ..
 
 ####################################################
@@ -48,6 +48,7 @@ cd ..
 ####################################################
 sudo mkdir -p /usr/share/backgrounds
 sudo touch /etc/plasmalogin.conf
+systemctl --user enable --now syncthing
 ####################################################
 # Link Config Files
 ####################################################

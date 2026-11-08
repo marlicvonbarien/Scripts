@@ -1,6 +1,15 @@
 #!/bin/bash
-sudo ln -s ~/ConfFiles/hyprland.lua ~/.config/hypr/hyprland.lua
-sudo ln -s ~/ConfFiles/hyprpaper.conf ~/.config/hypr/hyprpaper.conf
-sudo ln -s ~/confFiles/scripts ~/.config/hypr/scripts
-sudo ln -s ~/ConfFiles/hypridle.conf ~/.config/hypr/hypridle.conf
-sudo ln ~/ConfFiles/plasmalogin.conf /etc/plasmalogin.conf
+
+# Remove prepopulated conf files
+rm ~/.config/hypr/hyprland.lua
+rm ~/.config/hypr/hyprpaper.conf
+rm ~/.config/hypr/scripts
+rm ~/.config/hypr/hypridle.conf
+rm ~/.config/hypr/hyprlock.conf
+
+# Set hard links
+ln ~/ConfFiles/hyprland.lua ~/.config/hypr/hyprland.lua
+ln ~/ConfFiles/hyprpaper.conf ~/.config/hypr/hyprpaper.conf
+ln ~/confFiles/scripts ~/.config/hypr/scripts
+ln ~/ConfFiles/hypridle.conf ~/.config/hypr/hypridle.conf
+ln ~/ConfFiles/hyprlock.conf ~/.config/hypr/hyprlock.conf 
