@@ -48,7 +48,13 @@ cd ..
 ####################################################
 sudo mkdir -p /usr/share/backgrounds
 sudo touch /etc/plasmalogin.conf
+
+#####################################################
+# Start System services
+#####################################################
 systemctl --user enable --now syncthing
+systemctl --user enable --now hypridle.service
+systemctl --user start hypridle.service
 ####################################################
 # Link Config Files
 ####################################################
