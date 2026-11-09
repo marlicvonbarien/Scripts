@@ -1,0 +1,42 @@
+#!/bin/bash
+
+#############################################################
+# Write a script that will allow me to select the theme of 
+# the desktop without going into the theme conf folder
+#
+# Author: MarlicVonBarien
+# Date: 20261109
+# Updated:
+#############################################################
+while [ True ]; do
+	if [ "$1" = "--decepticon" -o "$1" = "-d" ]; then
+		cd ~/ConfFiles/Themes/Decepticon/
+		./Start.sh
+		cd 
+		shift 1
+	elif [ "$1" = "--kame" -o "$1" = "-k" ]; then
+		cd ~/ConfFiles/Themes/KameHouse/
+		./Start.sh
+		cd 
+		shift 1
+	elif [ "$1" = "--help" -o "$1" = "-h" ]; then
+		clear
+		echo "Description:"
+		echo "	Changes the background and overall color scheme of the hyprland, nvim, the terminal, sets the background of the lock screen, login screen, and waybar."
+
+		echo
+		echo "Dependencies:"
+		echo "	Waybar, Hyprland, Hyprlock, Plasma Login, Nvim, Ghostty and Hyprpaper."
+		echo
+		echo "Current Themes:"
+		echo "--kame (-k): Background Picture of Kame's House"
+		echo "--decepticon (-d): Decepticon Logo purple and black. Mostly a Dark theme"
+		echo
+		break
+	else
+		echo "Usage Error: Please Select from the following list:"
+		echo "--decepticon"
+		echo "--kame"
+		break
+	fi
+done
