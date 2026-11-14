@@ -14,11 +14,19 @@ while [ True ]; do
 		./Start.sh
 		cd 
 		shift 1
+		break
 	elif [ "$1" = "--kame" -o "$1" = "-k" ]; then
 		cd ~/ConfFiles/Themes/KameHouse/
 		./Start.sh
 		cd 
 		shift 1
+		break
+	elif [ "$1" = "--ronin" -o "$1" = "-r" ]; then
+		cd ~/ConfFiles/Themes/Ronin/
+		./Start.sh
+		cd 
+		shift 1
+		break
 	elif [ "$1" = "--help" -o "$1" = "-h" ]; then
 		clear
 		echo "Description:"
@@ -31,12 +39,14 @@ while [ True ]; do
 		echo "Current Themes:"
 		echo "--kame (-k): Background Picture of Kame's House"
 		echo "--decepticon (-d): Decepticon Logo purple and black. Mostly a Dark theme"
+		echo "--ronin (-r): Ryou of the wildfire desktop theme"
 		echo
 		break
 	else
 		echo "Usage Error: Please Select from the following list:"
-		echo "--decepticon"
-		echo "--kame"
+		echo "--decepticon (-d)"
+		echo "--kame (-k)"
+		echo "--ronin (-r)"
 		break
 	fi
 done

@@ -10,7 +10,7 @@
 ./install-display-manager.sh
 
 # Install hyprland dependencies:
-sudo pacman -S --noconfirm --needed hyprpaper hyprland hyprpicker hypridle hyprlock hyprcursor dolphin rofi ghostty vivaldi waybar keepassxc cliphist wl-paste hypridle hyprpolkitagent dunst nwg-bar noto-fonts ttf-nerd-fonts-symbols pulsemixer pavucontrol wireplumber
+sudo pacman -S --noconfirm --needed hyprpaper hyprland hyprpicker hypridle hyprlock hyprcursor dolphin rofi ghostty vivaldi waybar keepassxc cliphist wl-paste hypridle hyprpolkitagent dunst nwg-bar noto-fonts ttf-nerd-fonts-symbols pulsemixer pavucontrol wireplumber dosfstools
 
 
 # TODO: Find a way to check status of installs
@@ -18,7 +18,7 @@ echo "Initial Desktop set up complete"
 
 
 # Install secondary programs
-sudo pacman -S --noconfirm --needed nvim libreoffice btop mpv yazi alsa-utils pipewire-pulse nvidia-utils nvidia-open nvidia-settings bluetui comicread python rust go base-devel make zip unzip cargo elephant-bin nfs-utils syncthing manga-tui feh
+sudo pacman -S --noconfirm --needed nvim libreoffice btop mpv yazi alsa-utils pipewire-pulse nvidia-utils nvidia-open nvidia-settings bluetui comicread python rust go base-devel make zip unzip cargo elephant-bin nfs-utils syncthing manga-tui feh pv
 
 # Update sysemtctl
 systemctl --use enable --now pipewire wireplumber pipewire-pulse
