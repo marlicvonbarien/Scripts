@@ -27,6 +27,12 @@ while [ True ]; do
 		cd 
 		shift 1
 		break
+	elif [ "$1" = "--sasuke" -o "$1" = "-s" ]; then
+		cd ~/ConfFiles/Themes/Sasuke
+		./Start.sh
+		cd
+		shift 1
+		break
 	elif [ "$1" = "--help" -o "$1" = "-h" ]; then
 		clear
 		echo "Description:"
@@ -40,6 +46,7 @@ while [ True ]; do
 		echo "--kame (-k): Background Picture of Kame's House"
 		echo "--decepticon (-d): Decepticon Logo purple and black. Mostly a Dark theme"
 		echo "--ronin (-r): Ryou of the wildfire desktop theme"
+		echo "--sasuke (-s): Classic Naruto theme, oranges and blues with some yellow"
 		echo
 		break
 	else
@@ -47,6 +54,7 @@ while [ True ]; do
 		echo "--decepticon (-d)"
 		echo "--kame (-k)"
 		echo "--ronin (-r)"
+		echo "--sasuke (-s)"
 		break
 	fi
 done
