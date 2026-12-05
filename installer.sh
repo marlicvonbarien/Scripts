@@ -10,7 +10,7 @@
 ./install-display-manager.sh
 
 # Install hyprland dependencies:
-sudo pacman -S --noconfirm --needed hyprpaper hyprland hyprpicker hypridle hyprlock hyprcursor dolphin rofi ghostty vivaldi waybar keepassxc cliphist wl-paste hypridle hyprpolkitagent dunst nwg-bar noto-fonts ttf-nerd-fonts-symbols pulsemixer pavucontrol wireplumber dosfstools ghostscript poppler cups avahi nss-mdns system-config-printer
+sudo pacman -S --noconfirm --needed hyprpaper hyprland hyprpicker hypridle hyprlock hyprcursor dolphin rofi ghostty vivaldi waybar keepassxc cliphist wl-paste hypridle hyprpolkitagent dunst nwg-bar noto-fonts ttf-nerd-fonts-symbols pulsemixer pavucontrol wireplumber dosfstools ghostscript poppler cups avahi nss-mdns system-config-printer obsidian
 
 sudo systemctl enable --now avahi-daemon.service
 sudo systemctl enable --now cups.service
@@ -24,6 +24,7 @@ sudo pacman -S --noconfirm --needed nvim libreoffice btop mpv yazi alsa-utils pi
 
 # Update sysemtctl
 systemctl --use enable --now pipewire wireplumber pipewire-pulse
+systemctl --use enable --now cups avahi nss-mdns system-config-printer
 
 # Install compiled programs
 mkdir Compiled
