@@ -28,6 +28,7 @@ systemctl --use enable --now cups avahi nss-mdns system-config-printer
 
 # Install compiled programs
 mkdir Compiled
+cd Compiled
 
 # Install Gophertube
 if [[ ! -d "gophertube" ]]; then 
@@ -53,6 +54,17 @@ fi
 cd walker
 cargo build --release
 sudo cp target/release/walker /usr/local/bin
+cd ..
+
+####################################################
+# Install TaskWarrior
+####################################################
+git clone https://github.com/GothenburgBitFactory/taskwarrior.git
+cd taskwarrior
+git checkout stable
+cmake -S -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+sudo cmake --install build
 cd ..
 
 cd ..
