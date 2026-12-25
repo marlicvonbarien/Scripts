@@ -26,6 +26,11 @@ sudo pacman -S --noconfirm --needed nvim libreoffice btop mpv yazi alsa-utils pi
 systemctl --use enable --now pipewire wireplumber pipewire-pulse
 systemctl --use enable --now cups avahi nss-mdns system-config-printer
 
+sudo mkdir -p /mnt/nfs
+sudo mount -t nfs4 10.0.0.197:/mnt/nfsshare /mnt/nfs
+
+sudo echo > "10.0.0.197:/mnt/nfs nfs4 defaults,_netdev,x-systemd.automount 0 0 " > /etc/fstab
+sudo systemctl daemon-reload
 # Install compiled programs
 mkdir Compiled
 cd Compiled
@@ -62,9 +67,9 @@ cd ..
 git clone https://github.com/GothenburgBitFactory/taskwarrior.git
 cd taskwarrior
 git checkout stable
-cmake -S -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-sudo cmake --install build
+cmake -S -B build -DCMAKE_BUILD_TYPE=Release --noconfirm
+cmake --build build --noconfirm
+sudo cmake --install build --noconfirm
 cd ..
 
 cd ..
